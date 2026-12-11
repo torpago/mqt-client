@@ -33,6 +33,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/shopspring/decimal"
 )
 
 var (
@@ -377,6 +378,10 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 				}
 				if t, ok := obj.(time.Time); ok {
 					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefix, t.Format(time.RFC3339Nano), collectionType)
+					return
+				}
+				if d, ok := obj.(decimal.Decimal); ok {
+					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefix, d.String(), collectionType)
 					return
 				}
 				value = v.Type().String() + " value"
